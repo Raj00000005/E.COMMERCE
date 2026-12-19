@@ -1,0 +1,20 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} – ShopZone{% endblock %}
+{% block content %}
+<div class="detail">
+  <img src="{{ product.image_url }}" alt="{{ product.name }}">
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p class="price big">₹{{ product.price }}</p>
+    <p>{{ product.description }}</p>
+    <p class="muted">{% if product.stock %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}</p>
+    {% if product.stock %}
+    <form method="post" action="{% url 'cart_add' product.pk %}" class="add-form row">{% csrf_token %}
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="qty">
+      <button class="btn">Add to cart</button>
+    </form>
+    {% endif %}
+    <p><a href="{% url 'product_list' %}">← Back to products</a></p>
+  </div>
+</div>
+{% endblock %}

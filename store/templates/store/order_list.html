@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+<table>
+  <tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr>
+  {% for o in orders %}
+  <tr><td><a href="{% url 'order_detail' o.pk %}">#{{ o.pk }}</a></td><td>{{ o.created|date:"d M Y" }}</td><td>{{ o.status }}</td><td>₹{{ o.total }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>You haven't placed any orders yet. <a href="{% url 'product_list' %}">Start shopping</a></p>{% endif %}
+{% endblock %}
